@@ -39,6 +39,23 @@ local function setup_servers()
     },
   })
 
+  -- pyright: use the project's .venv (made by uv or python -m venv) when there is one,
+  -- so imports like numpy resolve without activating the venv first.
+  -- .venv/bin/python on Mac and Linux, .venv\Scripts\python.exe on Windows.
+  vim.lsp.config("pyright", {
+    before_init = function(_, config)
+      local root = config.root_dir or vim.fn.getcwd()
+      for _, py in ipairs({ root .. "/.venv/bin/python", root .. "/.venv/Scripts/python.exe" }) do
+        if vim.fn.executable(py) == 1 then
+          config.settings = config.settings or {}
+          config.settings.python = config.settings.python or {}
+          config.settings.python.pythonPath = py
+          return
+        end
+      end
+    end,
+  })
+
   vim.diagnostic.config({
     severity_sort = true,
     virtual_text = { spacing = 2 },

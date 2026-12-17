@@ -4,7 +4,7 @@
 local map = vim.keymap.set
 
 map({ "n", "i" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save" })
-map({ "n", "i" }, "<esc>", "<cmd>nohlsearch<cr><esc>", { desc = "Clear search highlight" })
+map("n", "<esc>", "<cmd>nohlsearch<cr><esc>", { desc = "Clear search highlight" })
 
 map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
